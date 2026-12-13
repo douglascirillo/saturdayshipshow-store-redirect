@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting to the Lab at douglascirillo.com</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var DEST = "https://douglascirillo.com/lab/";
+  var DOORS = {
+    "/ig": ["instagram", "profile-link"],
+    "/in": ["linkedin", "profile-link"],
+    "/fb": ["facebook", "profile-link"],
+    "/x": ["x", "profile-link"]
+  };
+  var path = window.location.pathname.replace(/\/+$/, "") || "/";
+  var params = new URLSearchParams(window.location.search);
+  if (!params.has("utm_source")) {
+    var door = DOORS[path];
+    if (door) {
+      params.set("utm_source", door[0]);
+      params.set("utm_content", door[1]);
+    } else {
+      params.set("utm_source", "shipshow");
+      params.set("utm_content", "root-redirect");
+    }
+    if (!params.has("utm_medium")) params.set("utm_medium", "social");
+    if (!params.has("utm_campaign")) params.set("utm_campaign", "site-evergreen");
+  }
+  var qs = params.toString();
+  window.location.replace(DEST + (qs ? "?" + qs : ""));
+})();
+</script>
+</head>
+<body>
+<p>Saturday Shipshow lives in the Lab. Continue to <a href="https://douglascirillo.com/lab/?utm_source=shipshow&utm_medium=social&utm_campaign=site-evergreen&utm_content=root-redirect">douglascirillo.com/lab</a>.</p>
+</body>
+</html>
